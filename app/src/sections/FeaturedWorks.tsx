@@ -79,11 +79,14 @@ function ProjectCard({ project, ratio }: { project: Project; ratio: string }) {
           <span className="tabular-nums">({String(project.id).padStart(2, '0')})</span>
           <span className="truncate">{project.name}</span>
         </div>
-        <span className="relative shrink-0 overflow-hidden text-neutral-500">
-          <span className="block transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
+        <span className="relative inline-grid shrink-0 overflow-hidden text-neutral-500 [grid-template-areas:'stack'] [&>*]:[grid-area:stack]">
+          <span className="invisible whitespace-nowrap" aria-hidden>
+            View project
+          </span>
+          <span className="flex items-center justify-end transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
             {project.year}
           </span>
-          <span className="absolute inset-0 flex -translate-y-[200%] items-center justify-end whitespace-nowrap text-neutral-950 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
+          <span className="flex -translate-y-[200%] items-center justify-end whitespace-nowrap text-neutral-950 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
             View project
           </span>
         </span>
