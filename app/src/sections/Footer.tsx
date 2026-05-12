@@ -82,7 +82,7 @@ export function Footer({ imageSrc = '/img/Contractors/Bello Construction & Devel
               <img
                 src="/img/LOGO/logoblk.png"
                 alt="JG Designs logo"
-                className="mt-8 h-auto w-32"
+                className="mt-8 h-auto w-[257px]"
                 loading="lazy"
               />
             </div>

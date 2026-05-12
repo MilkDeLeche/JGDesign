@@ -43,7 +43,22 @@ export function Hero() {
         </motion.div>
         */}
 
-        <div className="absolute inset-x-6 bottom-10 flex items-end justify-between gap-6 md:inset-x-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.85, delay: 0.25, ease: EXPO_OUT }}
+          className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6"
+        >
+          <img
+            src="/img/LOGO/logoblk.png"
+            alt="JG Designs"
+            className="h-auto w-[clamp(11rem,32vw,20rem)] max-w-[min(88vw,24rem)] brightness-0 invert"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </motion.div>
+
+        <div className="absolute inset-x-6 bottom-10 z-20 flex items-end justify-between gap-6 md:inset-x-10">
           <motion.div
             initial="hidden"
             animate="visible"
