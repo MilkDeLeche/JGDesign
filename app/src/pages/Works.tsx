@@ -56,7 +56,32 @@ export function Works() {
       <MenuOverlay isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
       <WorksHeader onMenuOpen={() => setIsMenuOpen(true)} />
 
-      <main ref={scrollerRef} className="relative" style={{ height: `calc(100vh + ${maxScroll}px)` }}>
+      <main className="px-5 pb-12 pt-28 md:hidden">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <motion.h1
+            initial={{ y: 44, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.75, delay: 0.2, ease: EXPO_OUT }}
+            className="font-display text-[clamp(3.5rem,18vw,5rem)] font-medium uppercase leading-[0.9] tracking-normal"
+          >
+            Works
+          </motion.h1>
+          <div className="flex shrink-0 flex-col items-end text-xs uppercase leading-snug text-neutral-600">
+            <span>({String(projects.length).padStart(2, '0')})</span>
+            <Link to="/gallery" className="transition-opacity duration-200 hover:opacity-60">
+              Gallery
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid gap-9">
+          {projects.map((work, index) => (
+            <MobileWorkCard key={work.name} work={work} index={index} />
+          ))}
+        </div>
+      </main>
+
+      <main ref={scrollerRef} className="relative hidden md:block" style={{ height: `calc(100vh + ${maxScroll}px)` }}>
         <section className="sticky top-0 flex h-screen items-center overflow-hidden px-6 py-10 md:px-10">
           <motion.div ref={trackRef} style={{ x }} className="absolute left-6 top-1/2 flex -translate-y-1/2 items-end gap-4 md:left-10">
             {projects.map((work, index) => (
@@ -102,7 +127,7 @@ export function Works() {
 
 function WorksHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-6 py-8 md:px-10">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 bg-zinc-50/90 px-5 py-5 backdrop-blur md:bg-transparent md:px-10 md:py-8 md:backdrop-blur-0">
       <div className="relative flex items-center justify-between">
         <Link
           to="/"
@@ -128,7 +153,7 @@ function WorksHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
         </nav>
 
         <div className="pointer-events-auto flex items-center gap-2">
-          <Link to="/#contact" className="template-button group hidden w-44 md:flex">
+          <Link to="/#contact" className="template-button group !hidden w-44 md:!flex">
             <span className="flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Get in touch
               <span className="template-button-dot" />
@@ -139,7 +164,7 @@ function WorksHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
             </span>
           </Link>
 
-          <button onClick={onMenuOpen} aria-label="Open menu" className="template-button template-button-light group w-20">
+          <button onClick={onMenuOpen} aria-label="Open menu" className="template-button template-button-light group w-16 md:w-20">
             <span className="transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Menu
             </span>
@@ -172,5 +197,28 @@ function WorkCard({ work, index }: { work: { name: string; thumbnail: string; ra
         </div>
       </Link>
     </motion.div>
+  );
+}
+
+function MobileWorkCard({ work, index }: { work: { name: string; thumbnail: string; ratio: string; slug: string }; index: number }) {
+  const isPortrait = work.ratio === 'portrait';
+
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-12% 0px' }}
+      transition={{ duration: 0.6, delay: Math.min(index * 0.04, 0.22), ease: EXPO_OUT }}
+    >
+      <Link to={`/project/${work.slug}`} className="group block focus-visible:outline-none">
+        <div className={`image-frame mb-3 ${isPortrait ? 'aspect-[0.82/1]' : 'aspect-[16/11]'}`}>
+          <img src={work.thumbnail} alt={work.name} draggable={false} loading={index < 2 ? 'eager' : 'lazy'} />
+        </div>
+        <div className="flex items-center justify-between gap-4 text-sm uppercase">
+          <span className="min-w-0 truncate">{work.name}</span>
+          <span className="shrink-0 text-neutral-500">View</span>
+        </div>
+      </Link>
+    </motion.article>
   );
 }

@@ -133,11 +133,13 @@ export function Gallery() {
     return () => window.removeEventListener('resize', setInitialPosition);
   }, [x, y]);
 
+  const mobileGalleryItems = galleryItems.slice(0, 42);
+
   return (
-    <div className="relative h-screen w-screen overflow-hidden bg-neutral-950 text-zinc-50">
+    <div className="relative min-h-screen bg-neutral-950 text-zinc-50 md:h-screen md:w-screen md:overflow-hidden">
       <MenuOverlay isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-8 md:px-10">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex items-center justify-between bg-neutral-950/55 px-5 py-5 backdrop-blur md:bg-transparent md:px-10 md:py-8 md:backdrop-blur-0">
         <Link
           to="/"
           className="pointer-events-auto flex items-center gap-2 overflow-hidden rounded py-1 text-sm font-medium uppercase mix-blend-difference transition-opacity duration-300 hover:opacity-60 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-zinc-50/50"
@@ -147,7 +149,7 @@ export function Gallery() {
         </Link>
 
         <div className="pointer-events-auto flex items-center gap-2">
-          <Link to="/#contact" className="template-button template-button-light group hidden w-44 md:flex">
+          <Link to="/#contact" className="template-button template-button-light group !hidden w-44 md:!flex">
             <span className="flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Get in touch
               <span className="template-button-dot" />
@@ -158,7 +160,7 @@ export function Gallery() {
             </span>
           </Link>
 
-          <button onClick={() => setIsMenuOpen(true)} aria-label="Open menu" className="template-button template-button-light group w-20">
+          <button onClick={() => setIsMenuOpen(true)} aria-label="Open menu" className="template-button template-button-light group w-16 md:w-20">
             <span className="transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Menu
             </span>
@@ -173,14 +175,55 @@ export function Gallery() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.35, ease: EXPO_OUT }}
-        className="pointer-events-none fixed bottom-8 left-6 z-40 max-w-[23rem] text-sm leading-[1.35] mix-blend-difference md:left-10"
+        className="pointer-events-none fixed bottom-8 left-6 z-40 hidden max-w-[23rem] text-sm leading-[1.35] mix-blend-difference md:left-10 md:block"
       >
         A behind-the-scenes look at the process behind our projects. From site
         visits to residential renderings, this collection captures the groundwork,
         ideas, and moments that shape each design.
       </motion.div>
 
-      <div className="h-full w-full cursor-grab overflow-hidden active:cursor-grabbing">
+      <main className="px-5 pb-12 pt-28 md:hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.72, delay: 0.2, ease: EXPO_OUT }}
+          className="mb-8 max-w-[23rem]"
+        >
+          <h1 className="font-display text-[clamp(3.4rem,16vw,5rem)] font-medium uppercase leading-[0.9]">
+            Gallery
+          </h1>
+          <p className="mt-4 text-sm leading-[1.45] text-zinc-300">
+            A behind-the-scenes look at residential renderings, site visits, details,
+            and ideas that shape each project.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-2 gap-3">
+          {mobileGalleryItems.map((item, index) => {
+            const isFeature = index % 7 === 0;
+            return (
+              <motion.figure
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-10% 0px' }}
+                transition={{ duration: 0.55, delay: Math.min(index * 0.025, 0.18), ease: EXPO_OUT }}
+                className={`overflow-hidden bg-zinc-900 ${isFeature ? 'col-span-2' : ''}`}
+              >
+                <img
+                  src={item.src}
+                  alt={`JG Designs gallery image ${item.id}`}
+                  className={`w-full object-cover ${isFeature ? 'aspect-[16/11]' : item.h > item.w ? 'aspect-[4/5]' : 'aspect-square'}`}
+                  loading={index < 6 ? 'eager' : 'lazy'}
+                  draggable={false}
+                />
+              </motion.figure>
+            );
+          })}
+        </div>
+      </main>
+
+      <div className="hidden h-full w-full cursor-grab overflow-hidden active:cursor-grabbing md:block">
         <motion.div
           drag
           dragConstraints={{ left: -5200, right: 420, top: -11200, bottom: 340 }}
@@ -224,7 +267,7 @@ export function Gallery() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 0.5 }}
-        className="pointer-events-none fixed bottom-8 right-6 z-40 text-sm uppercase text-zinc-500 md:right-10"
+        className="pointer-events-none fixed bottom-8 right-6 z-40 hidden text-sm uppercase text-zinc-500 md:right-10 md:block"
       >
         Drag to explore
       </motion.div>

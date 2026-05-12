@@ -30,7 +30,7 @@ export function Navigation({ onMenuOpen }: NavigationProps) {
       initial={{ opacity: 0, y: -16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, delay: 0.4, ease: EXPO_OUT }}
-      className="fixed inset-x-0 top-0 z-50 px-6 py-8 md:px-10"
+      className="fixed inset-x-0 top-0 z-50 px-5 py-5 md:px-10 md:py-8"
     >
       <div className="relative flex items-center justify-between">
         <Link
@@ -63,7 +63,7 @@ export function Navigation({ onMenuOpen }: NavigationProps) {
         </nav>
 
         <div className="z-10 flex items-center gap-2">
-          <Link to="/#contact" className="template-button group hidden w-44 md:flex">
+          <Link to="/#contact" className="template-button group !hidden w-44 md:!flex">
             <span className="flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Get in touch
               <span className="template-button-dot" />
@@ -74,7 +74,7 @@ export function Navigation({ onMenuOpen }: NavigationProps) {
             </span>
           </Link>
 
-          <button onClick={onMenuOpen} aria-label="Open menu" className="template-button template-button-light group w-20">
+          <button onClick={onMenuOpen} aria-label="Open menu" className="template-button template-button-light group w-16 md:w-20">
             <span className="transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Menu
             </span>
@@ -112,7 +112,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
           transition={{ duration: 0.65, ease: EXPO_OUT }}
           className="fixed inset-0 z-[100] bg-neutral-950"
         >
-          <div className="flex h-full flex-col justify-between p-6 md:p-10">
+          <div className="flex h-full flex-col justify-between p-5 md:p-10">
             <div className="flex items-center justify-between">
               <Link to="/" onClick={onClose} className="font-display text-3xl font-medium leading-none text-zinc-50 md:text-5xl">
                 JG Designs
@@ -140,7 +140,7 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
                   <Link
                     to={item.to}
                     onClick={onClose}
-                    className="group relative inline-flex overflow-hidden font-display text-5xl font-medium uppercase leading-none tracking-normal text-zinc-50 focus-visible:outline-none md:text-7xl lg:text-[4.65rem]"
+                    className="group relative inline-flex overflow-hidden font-display text-[clamp(2.85rem,14vw,4rem)] font-medium uppercase leading-none tracking-normal text-zinc-50 focus-visible:outline-none md:text-7xl lg:text-[4.65rem]"
                   >
                     <span className="transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%] group-hover:opacity-0">
                       {item.label}
@@ -157,14 +157,6 @@ export function MenuOverlay({ isOpen, onClose }: MenuOverlayProps) {
               <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="transition-colors duration-200 hover:text-zinc-200">
                 Instagram
               </a>
-              <div className="flex gap-6">
-                <a href="#" className="transition-colors duration-200 hover:text-zinc-200">
-                  Privacy policy
-                </a>
-                <a href="#" className="transition-colors duration-200 hover:text-zinc-200">
-                  Terms of service
-                </a>
-              </div>
             </div>
           </div>
         </motion.div>

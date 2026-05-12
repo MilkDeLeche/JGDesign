@@ -58,12 +58,12 @@ export function Hero() {
           />
         </motion.div>
 
-        <div className="absolute inset-x-6 bottom-10 z-20 flex items-end justify-between gap-6 md:inset-x-10">
+        <div className="absolute inset-x-5 bottom-7 z-20 flex items-end justify-between gap-6 md:inset-x-10 md:bottom-10">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.04, delayChildren: 1.1 } } }}
-            className="flex max-w-sm flex-wrap gap-x-2 gap-y-0.5 overflow-hidden md:max-w-[41rem]"
+            className="flex max-w-[19rem] flex-wrap gap-x-1.5 gap-y-0.5 overflow-hidden sm:max-w-sm md:max-w-[41rem] md:gap-x-2"
           >
             {taglineWords.map((word, i) => (
               <motion.span
@@ -72,7 +72,7 @@ export function Hero() {
                   hidden: { opacity: 0, y: 24 },
                   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EXPO_OUT } },
                 }}
-                className="font-display text-[clamp(1.65rem,2.4vw,2.38rem)] font-medium leading-[1.12] text-zinc-50"
+                className="font-display text-[clamp(1.18rem,6vw,1.62rem)] font-medium leading-[1.12] text-zinc-50 md:text-[clamp(1.65rem,2.4vw,2.38rem)]"
               >
                 {word}
               </motion.span>

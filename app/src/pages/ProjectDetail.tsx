@@ -38,32 +38,32 @@ export function ProjectDetail() {
       <ProjectHeader onMenuOpen={() => setIsMenuOpen(true)} />
 
       <main>
-        <section className="relative min-h-[124vh] overflow-hidden bg-neutral-950 text-zinc-50">
-          <div className="absolute inset-x-0 top-0 h-screen overflow-hidden">
+        <section className="relative min-h-[112vh] overflow-hidden bg-neutral-950 text-zinc-50 md:min-h-[124vh]">
+          <div className="absolute inset-x-0 top-0 h-[76svh] overflow-hidden md:h-screen">
             <img src={project.hero} alt={`${project.name} hero`} className="h-full w-full object-cover" />
             <div className="absolute inset-0 bg-neutral-950/45" />
           </div>
 
-          <div className="relative flex min-h-screen flex-col justify-end px-6 pb-10 pt-32 md:px-10">
+          <div className="relative flex min-h-[86svh] flex-col justify-end px-5 pb-8 pt-28 md:min-h-screen md:px-10 md:pb-10 md:pt-32">
             <motion.div
               initial={{ opacity: 0, y: 72 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.95, ease: EXPO_OUT }}
-              className="mb-14 max-w-[78rem]"
+              className="mb-10 max-w-[78rem] md:mb-14"
             >
-              <h1 className="font-display text-[clamp(4.5rem,10vw,9.5rem)] font-medium uppercase leading-[0.96] tracking-normal">
+              <h1 className="font-display text-[clamp(2.95rem,15vw,4.5rem)] font-medium uppercase leading-[0.96] tracking-normal md:text-[clamp(4.5rem,10vw,9.5rem)]">
                 {project.name}
               </h1>
             </motion.div>
 
-            <div className="site-grid text-sm uppercase">
+            <div className="site-grid gap-2 text-xs uppercase md:text-sm">
               <div className="col-span-6 overflow-hidden">{project.location}</div>
               <div className="col-span-3 hidden overflow-hidden md:block">{project.country}</div>
               <div className="col-span-6 text-right md:col-span-3">(Scroll to explore)</div>
             </div>
           </div>
 
-          <div className="relative site-grid px-6 pb-20 pt-20 md:px-10">
+          <div className="relative site-grid px-5 pb-16 pt-12 md:px-10 md:pb-20 md:pt-20">
             <div className="col-span-12 md:col-span-5">
               <p className="large-copy max-w-[42rem] text-zinc-50">
                 A focused record of the project, from the first exterior read through the rooms and details that define the finished space.
@@ -79,7 +79,7 @@ export function ProjectDetail() {
           </div>
         </section>
 
-        <section className="px-6 py-6 md:px-10 md:py-10">
+        <section className="px-5 py-5 md:px-10 md:py-10">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
             {project.images.map((image) => (
               <figure key={image.src} className={image.span ?? 'lg:col-span-6'}>
@@ -91,8 +91,8 @@ export function ProjectDetail() {
           </div>
         </section>
 
-        <section className="border-t-2 border-zinc-300 px-6 py-10 md:px-10">
-          <div className="mb-24 flex items-center justify-between text-sm uppercase">
+        <section className="border-t-2 border-zinc-300 px-5 py-10 md:px-10">
+          <div className="mb-12 flex items-center justify-between text-sm uppercase md:mb-24">
             <span>(Next Project)</span>
             <Link to="/works" className="transition-opacity duration-200 hover:opacity-60">
               Back to works
@@ -100,7 +100,7 @@ export function ProjectDetail() {
           </div>
 
           <div className="mx-auto flex max-w-[68rem] flex-col items-center text-center">
-            <h2 className="font-display text-[clamp(3.8rem,9vw,9.5rem)] font-medium uppercase leading-[0.96] tracking-normal">
+            <h2 className="font-display text-[clamp(2.75rem,14vw,4.1rem)] font-medium uppercase leading-[0.96] tracking-normal md:text-[clamp(3.8rem,9vw,9.5rem)]">
               {nextProject.name}
             </h2>
             <Link to={`/project/${nextProject.slug}`} className="group mt-8 block w-full max-w-[42rem] focus-visible:outline-none">
@@ -128,7 +128,7 @@ function ProjectStat({ label, value }: { label: string; value: string }) {
 
 function ProjectHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-6 py-8 text-zinc-50 md:px-10">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-5 py-5 text-zinc-50 md:px-10 md:py-8">
       <div className="relative flex items-center justify-between">
         <Link to="/" className="pointer-events-auto font-display text-2xl font-medium leading-none tracking-normal md:text-5xl">
           JG Designs
@@ -151,7 +151,7 @@ function ProjectHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
         </nav>
 
         <div className="pointer-events-auto flex items-center gap-2">
-          <Link to="/#contact" className="template-button group hidden w-44 bg-zinc-50 text-neutral-950 md:flex">
+          <Link to="/#contact" className="template-button group !hidden w-44 bg-zinc-50 text-neutral-950 md:!flex">
             <span className="flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Get in touch
               <span className="h-2 w-2 rounded-full border-2 border-neutral-950" />
@@ -162,7 +162,7 @@ function ProjectHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
             </span>
           </Link>
 
-          <button onClick={onMenuOpen} aria-label="Open menu" className="template-button template-button-light group w-20">
+          <button onClick={onMenuOpen} aria-label="Open menu" className="template-button template-button-light group w-16 md:w-20">
             <span className="transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Menu
             </span>

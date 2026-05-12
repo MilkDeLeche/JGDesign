@@ -89,7 +89,7 @@ export function Process() {
 
 function ProcessHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-50 px-6 py-8 md:px-10">
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-50 px-5 py-5 md:px-10 md:py-8">
       <div className="relative flex items-center justify-between">
         <Link
           to="/"
@@ -114,8 +114,8 @@ function ProcessHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
           ))}
         </nav>
 
-        <div className="pointer-events-auto fixed right-6 top-8 z-50 flex items-center gap-2 md:right-10">
-          <Link to="/#contact" className="template-button group hidden w-44 md:flex">
+        <div className="pointer-events-auto fixed right-5 top-5 z-50 flex items-center gap-2 md:right-10 md:top-8">
+          <Link to="/#contact" className="template-button group !hidden w-44 md:!flex">
             <span className="flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Get in touch
               <span className="template-button-dot" />
@@ -126,7 +126,7 @@ function ProcessHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
             </span>
           </Link>
 
-          <button onClick={onMenuOpen} aria-label="Open menu" className="template-button template-button-light group w-20">
+          <button onClick={onMenuOpen} aria-label="Open menu" className="template-button template-button-light group w-16 md:w-20">
             <span className="transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
               Menu
             </span>
@@ -142,7 +142,7 @@ function ProcessHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
 
 function ProcessHero() {
   return (
-    <section className="flex min-h-[100dvh] items-end px-6 pb-9 pt-48 md:px-10">
+    <section className="flex min-h-[100dvh] items-end px-5 pb-8 pt-36 md:px-10 md:pb-9 md:pt-48">
       <div className="w-full">
         <div className="site-grid mb-9 items-start">
           <ScrollReveal className="lg:col-span-4">
@@ -181,7 +181,7 @@ function ProcessHero() {
 
 function ApproachSection() {
   return (
-    <section className="px-6 pb-20 pt-10 md:px-10">
+    <section className="px-5 pb-16 pt-10 md:px-10 md:pb-20">
       <div className="site-grid items-start">
         <ScrollReveal className="lg:col-span-4">
           <span className="section-label">(Our Approach)</span>
@@ -252,23 +252,23 @@ function StageStack() {
       {processStages.map((stage, index) => (
         <article
           key={stage.id}
-          className="sticky border-t-2 border-zinc-300 bg-zinc-50"
+          className="border-t-2 border-zinc-300 bg-zinc-50 md:sticky"
           style={{ top: `${index * 16}px` }}
         >
-          <div className="site-grid min-h-[82dvh] px-6 pb-24 pt-14 md:px-10 md:pb-32">
+          <div className="site-grid px-5 pb-16 pt-10 md:min-h-[82dvh] md:px-10 md:pb-32 md:pt-14">
             <ScrollReveal className="lg:col-span-4">
               <div className="display-heading">({stage.id})</div>
             </ScrollReveal>
 
             <div className="flex flex-col gap-6 lg:col-start-5 lg:col-span-8">
               <ScrollReveal delay={0.08}>
-                <h2 className="font-display text-[clamp(3.2rem,6.3vw,5.88rem)] font-medium uppercase leading-[0.96] tracking-normal text-neutral-950">
+                <h2 className="font-display text-[clamp(2.35rem,12vw,3.4rem)] font-medium uppercase leading-[0.96] tracking-normal text-neutral-950 md:text-[clamp(3.2rem,6.3vw,5.88rem)]">
                   {stage.title}
                 </h2>
               </ScrollReveal>
 
               <ScrollReveal delay={0.14}>
-                <div className="image-frame aspect-[16/8] max-w-[77rem]">
+                <div className="image-frame aspect-[4/3] max-w-[77rem] md:aspect-[16/8]">
                   <motion.img
                     src={stage.image}
                     alt={stage.title}
@@ -281,7 +281,7 @@ function StageStack() {
               </ScrollReveal>
 
               <ScrollReveal delay={0.2}>
-                <p className="max-w-[43rem] text-xl leading-[1.25] text-neutral-950">
+                <p className="max-w-[43rem] text-base leading-[1.35] text-neutral-950 md:text-xl md:leading-[1.25]">
                   {stage.description}
                 </p>
               </ScrollReveal>
