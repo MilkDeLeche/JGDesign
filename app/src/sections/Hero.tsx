@@ -21,6 +21,7 @@ export function Hero() {
       </motion.div>
 
       <motion.div style={{ opacity }} className="relative z-10 min-h-[100dvh] px-6 pb-10 pt-28 md:px-10 md:pb-14">
+        {/* Featured project bar — temporarily hidden
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -40,6 +41,7 @@ export function Hero() {
             <span className="template-button-dot" />
           </a>
         </motion.div>
+        */}
 
         <div className="absolute inset-x-6 bottom-10 flex items-end justify-between gap-6 md:inset-x-10">
           <motion.div
