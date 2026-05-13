@@ -39,9 +39,9 @@ export function ProjectDetail() {
 
       <main>
         <section className="relative overflow-hidden bg-neutral-950 text-zinc-50">
-          <div className="absolute inset-x-0 top-0 h-[82svh] overflow-hidden md:h-screen">
+          <div className="absolute inset-0 overflow-hidden">
             <img src={project.hero} alt={`${project.name} hero`} className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-neutral-950/50" />
+            <div className="absolute inset-0 bg-neutral-950/55" />
           </div>
 
           <div className="relative flex min-h-[88svh] flex-col justify-end px-5 pb-8 pt-28 md:min-h-screen md:px-10 md:pb-10 md:pt-32">
