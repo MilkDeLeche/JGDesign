@@ -5,7 +5,7 @@ const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
 export function ExperienceSection() {
   return (
-    <section id="studio" className="section-shell">
+    <section id="experience" className="section-shell">
       <ScrollReveal className="mb-10 md:mb-12">
         <h2 className="display-heading max-w-[68rem]">
           Experience
@@ -56,13 +56,13 @@ export function ExperienceSection() {
             </StaggerItem>
 
             <StaggerItem>
-              <a href="#" className="template-button group mt-4">
+              <a href="/works" className="template-button group mt-4">
                 <span className="flex items-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
-                  Learn more about our studio
+                  See our work
                   <span className="template-button-dot" />
                 </span>
                 <span className="absolute inset-0 flex -translate-y-[200%] items-center justify-center gap-3 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
-                  Learn more about our studio
+                  See our work
                   <span className="template-button-dot" />
                 </span>
               </a>
@@ -71,7 +71,7 @@ export function ExperienceSection() {
         </div>
 
         <ScrollReveal className="hidden lg:col-start-12 lg:col-span-1 lg:block" delay={0.2}>
-          <span className="section-label">(Our Studio)</span>
+          <span className="section-label">(Our Work)</span>
         </ScrollReveal>
       </div>
     </section>

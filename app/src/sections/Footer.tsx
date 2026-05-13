@@ -98,7 +98,7 @@ export function Footer({ imageSrc = '/img/Contractors/Bello Construction & Devel
       <div className="grid grid-cols-1 gap-4 pt-5 text-sm uppercase text-neutral-500 md:grid-cols-12">
         <div className="flex flex-col gap-1 md:col-span-4">
           <div className="text-neutral-950">© 2026 JG Designs</div>
-          <div>Brownsville, TX, we are closed</div>
+          <div>Brownsville, TX</div>
         </div>
 
         <div className="hidden md:col-span-4 md:block" />

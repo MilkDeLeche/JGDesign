@@ -109,15 +109,6 @@ export function Works() {
                 %)
               </span>
             </div>
-
-            <div className="flex w-32 flex-col items-end text-sm uppercase">
-              <Link to="/gallery" className="transition-opacity duration-200 hover:opacity-60">
-                In progress
-              </Link>
-              <Link to="/gallery" className="transition-opacity duration-200 hover:opacity-60">
-                Archive
-              </Link>
-            </div>
           </div>
         </section>
       </main>
