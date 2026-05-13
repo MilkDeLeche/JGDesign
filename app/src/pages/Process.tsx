@@ -82,7 +82,7 @@ export function Process() {
         <CTASection />
       </main>
 
-      <Footer imageSrc="/images/footer-image.jpg" />
+      <Footer />
     </div>
   );
 }
@@ -237,10 +237,10 @@ function OverviewBanner() {
       </div>
 
       <div className="relative z-10 flex h-full flex-col justify-between px-6 py-9 md:px-10">
-        <h2 className="display-heading max-w-[72rem] text-zinc-50">
+        <h2 className="display-heading max-w-[72rem] !text-white">
           Overview of our 6-stage process
         </h2>
-        <div className="display-heading text-right text-zinc-50">(↓)</div>
+        <div className="display-heading text-right !text-white">(↓)</div>
       </div>
     </section>
   );

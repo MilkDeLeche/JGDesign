@@ -6,15 +6,12 @@ const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Works', href: '/works' },
-  { label: 'In Progress', href: '/gallery' },
-  { label: 'Archive', href: '/gallery' },
-  { label: 'Studio', href: '/#studio' },
   { label: 'Process', href: '/process' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Contact Us', href: '#contact' },
 ];
 
-export function Footer({ imageSrc = '/img/Contractors/Bello Construction & Develoment/PROJECT 04/FACADE2.jpg' }: { imageSrc?: string }) {
+export function Footer({ imageSrc = '/img/GALLERY/RENDERRANDOM.jpeg' }: { imageSrc?: string }) {
   return (
     <footer className="border-t border-zinc-300 bg-zinc-50 px-5 pb-7 pt-9 font-sans md:px-10">
       <div className="site-grid mb-20 lg:mb-32">
@@ -103,7 +100,7 @@ export function Footer({ imageSrc = '/img/Contractors/Bello Construction & Devel
             Instagram
           </a>
           <div>
-            Site by <a href="#" className="underline underline-offset-2 transition-colors duration-200 hover:text-neutral-950">MODO</a>
+            Site by MODO
           </div>
         </div>
       </div>
