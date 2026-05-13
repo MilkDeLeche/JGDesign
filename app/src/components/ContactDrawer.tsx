@@ -163,7 +163,7 @@ export function ContactDrawer() {
                   Close
                 </button>
                 <div className="image-frame aspect-[0.736/1] w-24 sm:w-32 md:w-40">
-                  <img src="/img/HERO/hero-custom-front.jpeg" alt="JG Designs residential rendering" />
+                  <img src="/img/HERO/PAEZ MODELO HOME.jpg" alt="JG Designs residential rendering" />
                 </div>
               </div>
             </div>

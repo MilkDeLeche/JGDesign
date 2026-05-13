@@ -18,7 +18,7 @@ export function ExperienceSection() {
         <ScrollReveal className="order-1 lg:col-start-5 lg:col-span-8 lg:order-none" delay={0.15}>
           <div className="image-frame aspect-[3/2]">
             <motion.img
-              src="/img/Contractors/Bello Construction & Develoment/PROJECT 01/kitchen_4.jpg"
+              src="/img/Contractors/Bello Construction & Develoment/PROJECT 01_CIENEGA/kitchen_4.jpg"
               alt="Residential drafting and rendering by JG Designs"
               whileHover={{ scale: 1.04 }}
               transition={{ duration: 0.7, ease: EXPO_OUT }}

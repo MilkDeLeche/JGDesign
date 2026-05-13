@@ -16,19 +16,19 @@ type GalleryItem = {
 };
 
 const curatedGalleryItems: GalleryItem[] = [
-  { id: 1, src: '/img/HERO/MAIN_RENDER.jpg', x: 2580, y: 150, w: 1480, h: 1048 },
-  { id: 2, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 01/facade.jpg', x: 680, y: 260, w: 1072, h: 714 },
-  { id: 3, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 01/master_bath_2.jpg', x: 1800, y: 460, w: 562, h: 1000 },
+  { id: 1, src: '/img/HERO/PAEZ MODELO HOME.jpg', x: 2580, y: 150, w: 1480, h: 1048 },
+  { id: 2, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 01_CIENEGA/facade.jpg', x: 680, y: 260, w: 1072, h: 714 },
+  { id: 3, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 01_CIENEGA/master_bath_2.jpg', x: 1800, y: 460, w: 562, h: 1000 },
   { id: 4, src: '/img/RENDERS/RENDER03/RENDER03_07.jpg', x: 5080, y: 1240, w: 760, h: 506 },
-  { id: 5, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 04/FACADE2.jpg', x: 4300, y: 520, w: 766, h: 1270 },
-  { id: 6, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 01/kitchen_5.jpg', x: 520, y: 1640, w: 1532, h: 1084 },
+  { id: 5, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 04_GARZA/FACADE2.jpg', x: 4300, y: 520, w: 766, h: 1270 },
+  { id: 6, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 01_CIENEGA/kitchen_5.jpg', x: 520, y: 1640, w: 1532, h: 1084 },
   { id: 7, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 02/living_room2.jpg', x: 2170, y: 1635, w: 1840, h: 1300 },
-  { id: 8, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 03/FACADE_FRONT.jpg', x: 4550, y: 2260, w: 1072, h: 714 },
+  { id: 8, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 03_GRACIA/FACADE_FRONT.jpg', x: 4550, y: 2260, w: 1072, h: 714 },
   { id: 9, src: '/img/RENDERS/RENDER02/RENDER02_04.jpg', x: 880, y: 3060, w: 766, h: 1270 },
-  { id: 10, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 04/KITCHEN2.jpg', x: 2100, y: 3180, w: 1020, h: 680 },
+  { id: 10, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 04_GARZA/KITCHEN2.jpeg', x: 2100, y: 3180, w: 1020, h: 680 },
   { id: 11, src: '/img/RENDERS/RENDER03/RENDER03_10.jpg', x: 3430, y: 3080, w: 1072, h: 604 },
-  { id: 12, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 01/bathroom.jpg', x: 4980, y: 3620, w: 716, h: 478 },
-  { id: 13, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 04/LIVING.jpg', x: 90, y: 3860, w: 766, h: 766 },
+  { id: 12, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 01_CIENEGA/bathroom.jpg', x: 4980, y: 3620, w: 716, h: 478 },
+  { id: 13, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 04_GARZA/LIVING.jpeg', x: 90, y: 3860, w: 766, h: 766 },
   { id: 14, src: '/img/RENDERS/RENDER03/RENDER03_04.jpg', x: 2620, y: 4240, w: 1320, h: 880 },
   { id: 15, src: '/img/Contractors/Bello Construction & Develoment/PROJECT 02/facade.jpg', x: 4420, y: 4460, w: 1072, h: 604 },
 ];

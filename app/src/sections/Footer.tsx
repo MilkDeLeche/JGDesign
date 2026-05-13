@@ -11,7 +11,7 @@ const navLinks = [
   { label: 'Contact Us', href: '#contact' },
 ];
 
-export function Footer({ imageSrc = '/img/Contractors/Bello Construction & Develoment/PROJECT 04/FACADE2.jpg' }: { imageSrc?: string }) {
+export function Footer({ imageSrc = '/img/Contractors/Bello Construction & Develoment/PROJECT 04_GARZA/FACADE2.jpg' }: { imageSrc?: string }) {
   return (
     <footer className="border-t border-zinc-300 bg-zinc-50 px-5 pb-7 pt-9 font-sans md:px-10">
       <div className="site-grid mb-20 lg:mb-32">
