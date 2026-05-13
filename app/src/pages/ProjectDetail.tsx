@@ -9,7 +9,7 @@ const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
 const navItems = [
   { to: '/works', label: 'Works' },
-  { to: '/#studio', label: 'Studio' },
+  // { to: '/#studio', label: 'Studio' },
   { to: '/process', label: 'Process' },
   { to: '/gallery', label: 'Gallery' },
 ];

@@ -11,7 +11,7 @@ interface NavigationProps {
 
 const navItems = [
   { to: '/works', label: 'Works' },
-  { to: '/#studio', label: 'Studio' },
+  // { to: '/#studio', label: 'Studio' },
   { to: '/process', label: 'Process' },
   { to: '/gallery', label: 'Gallery' },
 ];
@@ -96,7 +96,7 @@ interface MenuOverlayProps {
 const menuItems = [
   { label: 'Home', to: '/' },
   { label: 'Works', to: '/works' },
-  { label: 'Studio', to: '/#studio' },
+  // { label: 'Studio', to: '/#studio' },
   { label: 'Process', to: '/process' },
   { label: 'Gallery', to: '/gallery' },
 ];
