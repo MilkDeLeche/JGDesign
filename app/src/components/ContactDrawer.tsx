@@ -16,6 +16,8 @@ type FormState = {
   details: string;
 };
 
+type SubmissionState = 'idle' | 'submitting' | 'success' | 'error';
+
 const initialFormState: FormState = {
   name: '',
   email: '',
@@ -27,6 +29,8 @@ const initialFormState: FormState = {
   details: '',
 };
 
+const contactFormName = 'project-enquiry';
+
 export function openContactDrawer() {
   window.dispatchEvent(new Event('open-contact-drawer'));
 }
@@ -34,6 +38,7 @@ export function openContactDrawer() {
 export function ContactDrawer() {
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState<FormState>(initialFormState);
+  const [submissionState, setSubmissionState] = useState<SubmissionState>('idle');
 
   useEffect(() => {
     const handleOpen = () => setIsOpen(true);
@@ -77,26 +82,35 @@ export function ContactDrawer() {
   }, []);
 
   const updateField = (field: keyof FormState, value: string) => {
+    if (submissionState !== 'idle') setSubmissionState('idle');
     setForm((current) => ({ ...current, [field]: value }));
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const body = [
-      `Name: ${form.name}`,
-      `Email: ${form.email}`,
-      `Phone: ${form.phone || 'Not provided'}`,
-      `Project Type: ${form.projectType || 'Not provided'}`,
-      `Project Location: ${form.location || 'Not provided'}`,
-      `Timeline: ${form.timeline || 'Not provided'}`,
-      `Budget: ${form.budget || 'Not provided'}`,
-      '',
-      'Project Details:',
-      form.details || 'Not provided',
-    ].join('\n');
+    setSubmissionState('submitting');
 
-    window.location.href = `mailto:info@jgdesigns.com?subject=${encodeURIComponent('Project enquiry for JG Designs')}&body=${encodeURIComponent(body)}`;
+    const payload = new URLSearchParams({
+      'form-name': contactFormName,
+      'bot-field': '',
+      ...form,
+    });
+
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString(),
+      });
+
+      if (!response.ok) throw new Error('Contact form submission failed');
+
+      setForm(initialFormState);
+      setSubmissionState('success');
+    } catch {
+      setSubmissionState('error');
+    }
   };
 
   return (
@@ -154,7 +168,16 @@ export function ContactDrawer() {
               </div>
             </div>
 
-            <form onSubmit={handleSubmit} className="mt-auto">
+            <form
+              name={contactFormName}
+              method="POST"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              onSubmit={handleSubmit}
+              className="mt-auto"
+            >
+              <input type="hidden" name="form-name" value={contactFormName} />
+              <input type="hidden" name="bot-field" />
               <div className="mb-5 flex items-center justify-between border-b-2 border-neutral-700 pb-3 text-sm uppercase">
                 <span>Your personal details</span>
                 <span>(01/02)</span>
@@ -163,6 +186,7 @@ export function ContactDrawer() {
               <div className="grid gap-5 md:grid-cols-2">
                 <Field label="Name" required>
                   <input
+                    name="name"
                     value={form.name}
                     onChange={(event) => updateField('name', event.target.value)}
                     className="contact-input"
@@ -174,6 +198,7 @@ export function ContactDrawer() {
 
                 <Field label="Email Address" required>
                   <input
+                    name="email"
                     value={form.email}
                     onChange={(event) => updateField('email', event.target.value)}
                     className="contact-input"
@@ -185,6 +210,7 @@ export function ContactDrawer() {
 
                 <Field label="Phone Number">
                   <input
+                    name="phone"
                     value={form.phone}
                     onChange={(event) => updateField('phone', event.target.value)}
                     className="contact-input"
@@ -195,6 +221,7 @@ export function ContactDrawer() {
 
                 <Field label="Project Type">
                   <input
+                    name="projectType"
                     value={form.projectType}
                     onChange={(event) => updateField('projectType', event.target.value)}
                     className="contact-input"
@@ -212,6 +239,7 @@ export function ContactDrawer() {
               <div className="grid gap-5 md:grid-cols-2">
                 <Field label="Project Location">
                   <input
+                    name="location"
                     value={form.location}
                     onChange={(event) => updateField('location', event.target.value)}
                     className="contact-input"
@@ -222,6 +250,7 @@ export function ContactDrawer() {
 
                 <Field label="Timeline">
                   <input
+                    name="timeline"
                     value={form.timeline}
                     onChange={(event) => updateField('timeline', event.target.value)}
                     className="contact-input"
@@ -232,6 +261,7 @@ export function ContactDrawer() {
 
                 <Field label="Budget">
                   <input
+                    name="budget"
                     value={form.budget}
                     onChange={(event) => updateField('budget', event.target.value)}
                     className="contact-input"
@@ -242,6 +272,7 @@ export function ContactDrawer() {
 
                 <Field label="Project Notes">
                   <textarea
+                    name="details"
                     value={form.details}
                     onChange={(event) => updateField('details', event.target.value)}
                     className="contact-input min-h-32 resize-none py-4"
@@ -250,13 +281,25 @@ export function ContactDrawer() {
                 </Field>
               </div>
 
-              <div className="mt-9 flex justify-end">
-                <button type="submit" className="template-button template-button-light group w-full sm:w-36">
+              <div className="mt-9 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-end">
+                <p
+                  className="min-h-5 text-sm text-zinc-300 sm:mr-auto"
+                  role={submissionState === 'error' ? 'alert' : 'status'}
+                  aria-live="polite"
+                >
+                  {submissionState === 'success' && 'Thanks. Your enquiry has been sent.'}
+                  {submissionState === 'error' && 'Something went wrong. Please try again.'}
+                </p>
+                <button
+                  type="submit"
+                  disabled={submissionState === 'submitting'}
+                  className="template-button template-button-light group w-full disabled:cursor-not-allowed disabled:opacity-60 sm:w-36"
+                >
                   <span className="transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-[200%]">
-                    Send
+                    {submissionState === 'submitting' ? 'Sending' : 'Send'}
                   </span>
                   <span className="absolute inset-0 flex -translate-y-[200%] items-center justify-center transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:translate-y-0">
-                    Send
+                    {submissionState === 'submitting' ? 'Sending' : 'Send'}
                   </span>
                 </button>
               </div>
