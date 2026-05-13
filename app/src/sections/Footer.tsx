@@ -11,7 +11,7 @@ const navLinks = [
   { label: 'Contact Us', href: '#contact' },
 ];
 
-export function Footer({ imageSrc = '/img/GALLERY/RENDERRANDOM.jpeg' }: { imageSrc?: string }) {
+export function Footer({ imageSrc = '/img/Contractors/Bello Construction & Develoment/PROJECT 04/FACADE2.jpg' }: { imageSrc?: string }) {
   return (
     <footer className="border-t border-zinc-300 bg-zinc-50 px-5 pb-7 pt-9 font-sans md:px-10">
       <div className="site-grid mb-20 lg:mb-32">
@@ -73,7 +73,15 @@ export function Footer({ imageSrc = '/img/GALLERY/RENDERRANDOM.jpeg' }: { imageS
               <div className="space-y-1 text-sm text-neutral-700">
                 <div>A: Brownsville, TX</div>
                 <div>E: info@jgdesigns.com</div>
-                <div>P: (956) 555-0123</div>
+                <div>
+                  P:{' '}
+                  <a
+                    href="tel:+19565960015"
+                    className="transition-colors duration-200 hover:text-neutral-950"
+                  >
+                    +1 (956) 596-0015
+                  </a>
+                </div>
                 <div>H: Monday to Friday, 8:30am - 5:00pm</div>
               </div>
               <img
