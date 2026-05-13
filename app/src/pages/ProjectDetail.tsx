@@ -38,39 +38,46 @@ export function ProjectDetail() {
       <ProjectHeader onMenuOpen={() => setIsMenuOpen(true)} />
 
       <main>
-        <section className="relative min-h-[112vh] overflow-hidden bg-neutral-950 text-zinc-50 md:min-h-[124vh]">
-          <div className="absolute inset-x-0 top-0 h-[76svh] overflow-hidden md:h-screen">
+        <section className="relative overflow-hidden bg-neutral-950 text-zinc-50">
+          <div className="absolute inset-x-0 top-0 h-[82svh] overflow-hidden md:h-screen">
             <img src={project.hero} alt={`${project.name} hero`} className="h-full w-full object-cover" />
-            <div className="absolute inset-0 bg-neutral-950/45" />
+            <div className="absolute inset-0 bg-neutral-950/50" />
           </div>
 
-          <div className="relative flex min-h-[86svh] flex-col justify-end px-5 pb-8 pt-28 md:min-h-screen md:px-10 md:pb-10 md:pt-32">
+          <div className="relative flex min-h-[88svh] flex-col justify-end px-5 pb-8 pt-28 md:min-h-screen md:px-10 md:pb-10 md:pt-32">
             <motion.div
               initial={{ opacity: 0, y: 72 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.95, ease: EXPO_OUT }}
-              className="mb-10 max-w-[78rem] md:mb-14"
+              className="mb-10 max-w-[78rem] md:mb-20"
             >
               <h1 className="font-display text-[clamp(2.95rem,15vw,4.5rem)] font-medium uppercase leading-[0.96] tracking-normal md:text-[clamp(4.5rem,10vw,9.5rem)]">
                 {project.name}
               </h1>
             </motion.div>
 
-            <div className="site-grid gap-2 text-xs uppercase md:text-sm">
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.28, ease: EXPO_OUT }}
+              className="site-grid gap-2 text-xs uppercase md:text-sm"
+            >
               <div className="col-span-6 overflow-hidden">{project.location}</div>
               <div className="col-span-3 hidden overflow-hidden md:block">{project.country}</div>
               <div className="col-span-6 text-right md:col-span-3">(Scroll to explore)</div>
-            </div>
+            </motion.div>
           </div>
 
-          <div className="relative site-grid px-5 pb-16 pt-12 md:px-10 md:pb-20 md:pt-20">
-            <div className="col-span-12 md:col-span-5">
-              <p className="large-copy max-w-[42rem] text-zinc-50">
+          <div className="relative site-grid gap-y-12 px-5 pb-16 pt-12 md:px-10 md:pb-24 md:pt-24">
+            <div className="col-span-12 md:col-span-6" />
+
+            <div className="col-span-12 md:col-span-6">
+              <p className="max-w-[34rem] text-xl leading-[1.28] text-zinc-50 md:text-[1.6rem] md:leading-[1.24]">
                 A focused record of the project, from the first exterior read through the rooms and details that define the finished space.
               </p>
             </div>
 
-            <div className="col-span-12 grid gap-x-10 gap-y-12 md:col-span-7 md:grid-cols-2">
+            <div className="col-span-12 grid gap-x-10 gap-y-12 md:col-start-7 md:col-span-6 md:grid-cols-2">
               <ProjectStat label="Date Completed" value={project.year} />
               <ProjectStat label="Project Type" value={project.type} />
               <ProjectStat label="Collaborators" value={project.collaborators} />
