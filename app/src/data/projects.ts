@@ -42,6 +42,7 @@ export const projects: Project[] = [
       { src: `${heroBase}/PAEZ MODELO HOME.jpg`, alt: 'Paez Modelo Home exterior render', span: 'lg:col-span-12', aspect: 'aspect-[16/9]' },
     ],
   },
+  /*
   {
     id: 2,
     slug: 'cienega',
@@ -93,6 +94,7 @@ export const projects: Project[] = [
       { src: `${belloBase}/PROJECT 02/utility.jpg`, alt: 'Project 02 utility room', span: 'lg:col-span-6', aspect: 'aspect-[4/5]' },
     ],
   },
+  */
   {
     id: 4,
     slug: 'gracia',
